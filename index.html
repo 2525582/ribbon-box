@@ -1,0 +1,600 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>RIBBON BOX ☆ りぼんぼっくす | ぱんだ</title>
+<meta name="description" content="ぱんだのオリジナルキャラクター、シロ・メロ・ネルの紹介サイト。プレゼントボックスを開けると、3人が出てきます。">
+<style>
+:root{
+  --white:#fffdfd; --paper:#fff7fa; --pink:#ff8fb8; --pink-deep:#e7548c;
+  --pink-soft:#ffe3ee; --purple:#b79ced; --purple-soft:#ece4ff;
+  --ink:#4a3550; --ink-soft:#7a6484; --line:#f3cfe0;
+  --shadow:0 10px 30px rgba(231,84,140,.16);
+  --radius:26px;
+}
+*{box-sizing:border-box; -webkit-tap-highlight-color:transparent}
+html{scroll-behavior:smooth}
+body{margin:0; font-family:"Hiragino Maru Gothic ProN","Hiragino Sans","Noto Sans JP",sans-serif;
+  background:
+    radial-gradient(circle at 12% 8%, #ffe9f3 0 90px, transparent 91px),
+    radial-gradient(circle at 92% 22%, #eee6ff 0 110px, transparent 111px),
+    radial-gradient(circle at 85% 88%, #ffe9f3 0 100px, transparent 101px),
+    var(--paper);
+  color:var(--ink); font-size:17px; line-height:1.75; overflow-x:hidden}
+body.locked{overflow:hidden}
+img{max-width:100%; display:block}
+button{font:inherit; cursor:pointer}
+a{color:var(--pink-deep)}
+.wrap{width:min(1060px,100%); margin:0 auto; padding:0 18px}
+
+/* ---------- OPENING : GIFT BOX ---------- */
+#opening{position:fixed; inset:0; z-index:100; display:flex; flex-direction:column;
+  align-items:center; justify-content:center; gap:8px; padding:24px;
+  background:
+    radial-gradient(circle at 20% 15%, #ffe0ee 0 70px, transparent 71px),
+    radial-gradient(circle at 84% 20%, #e9e0ff 0 90px, transparent 91px),
+    radial-gradient(circle at 78% 86%, #ffe0ee 0 80px, transparent 81px),
+    linear-gradient(180deg,#fffafd,#fff0f6 60%,#f4efff);
+  transition:opacity .45s ease}
+#opening.gone{opacity:0; pointer-events:none}
+#opening .stars{position:absolute; inset:0; overflow:hidden; pointer-events:none}
+#opening .stars i{position:absolute; color:#f7b8d2; font-style:normal; animation:twinkle 2.4s ease-in-out infinite}
+@keyframes twinkle{0%,100%{opacity:.25; transform:scale(.8) rotate(0)}50%{opacity:1; transform:scale(1.25) rotate(20deg)}}
+.open-lead{font-size:15px; letter-spacing:.35em; color:var(--purple); font-weight:700; margin:0; text-align:center}
+.open-title{margin:0; font-size:clamp(30px,8vw,46px); letter-spacing:.06em; color:var(--ink); text-align:center; line-height:1.25}
+.open-title .pink{color:var(--pink-deep)}
+.open-sub{margin:0 0 6px; color:var(--ink-soft); font-size:15px; text-align:center}
+
+.gift-stage{position:relative; width:min(78vw,340px); aspect-ratio:1/1.02; margin-top:8px}
+.gift{position:absolute; inset:0; background:none; border:0; padding:0; touch-action:none}
+.gift:focus-visible{outline:3px dashed var(--purple); outline-offset:8px; border-radius:30px}
+.gift-inner{position:absolute; inset:0; transform-origin:50% 88%; animation:poyon 1.9s ease-in-out infinite}
+@keyframes poyon{0%,100%{transform:scale(1,1) rotate(-.6deg)}30%{transform:scale(1.03,.96) rotate(.6deg)}55%{transform:scale(.98,1.04) rotate(0)}75%{transform:scale(1.015,.985)}}
+.gift.pressed .gift-inner{animation:none; transform:scale(1.07,.9)}
+.gift-shadow{position:absolute; left:12%; right:12%; bottom:2%; height:26px; border-radius:50%;
+  background:radial-gradient(ellipse,rgba(183,156,237,.4),transparent 70%)}
+/* box body */
+.box-body{position:absolute; left:9%; right:9%; bottom:6%; height:52%;
+  background:linear-gradient(180deg,#ffffff,#ffeef6);
+  border:3px solid #f6c3d9; border-radius:14px 14px 24px 24px;
+  box-shadow:inset 0 -18px 0 rgba(255,190,216,.35), var(--shadow); overflow:hidden}
+.box-body::before{content:"☆ ✧ ☆ ✧ ☆ ✧ ☆ ✧"; position:absolute; inset:14px 10px auto;
+  color:#f8c9dd; font-size:15px; letter-spacing:.5em; text-align:center}
+.box-front{position:absolute; left:9%; right:9%; bottom:6%; height:52%; border-radius:14px 14px 24px 24px;
+  background:linear-gradient(180deg,rgba(255,255,255,.0),rgba(255,227,238,.55));
+  transform-origin:50% 100%; pointer-events:none}
+/* ribbons on body */
+.ribbon-v{position:absolute; top:0; bottom:0; left:50%; width:17%; transform:translateX(-50%);
+  background:linear-gradient(90deg,var(--purple),#d3bfff 45%,var(--pink)); transition:transform .55s ease,opacity .55s ease}
+.ribbon-h{position:absolute; left:0; right:0; top:38%; height:15%;
+  background:linear-gradient(180deg,var(--pink),#ffb9d2 50%,var(--purple)); opacity:.9; transition:transform .55s ease,opacity .55s ease}
+/* lid */
+.box-lid{position:absolute; left:4%; right:4%; bottom:55%; height:17%; z-index:3;
+  background:linear-gradient(180deg,#fff,#ffe6f1); border:3px solid #f6c3d9; border-radius:18px;
+  box-shadow:0 8px 18px rgba(231,84,140,.18); overflow:hidden;
+  transition:transform .7s cubic-bezier(.2,1.4,.4,1), opacity .5s ease}
+.box-lid .ribbon-v{width:15%}
+/* bow */
+.bow{position:absolute; left:50%; bottom:69%; width:58%; height:30%; z-index:4; transform:translateX(-50%);
+  transition:transform .6s ease, opacity .5s ease}
+.bow .loop{position:absolute; top:6%; width:47%; height:62%; border:9px solid var(--pink);
+  background:radial-gradient(ellipse at center, #fff 0 34%, #ffd9e8 70%);
+  box-shadow:inset 0 0 0 4px #fff, 0 6px 14px rgba(231,84,140,.25)}
+.bow .loop.l{left:0; border-radius:70% 30% 60% 40%/80% 60% 40% 50%; transform:rotate(-24deg); border-color:var(--purple)}
+.bow .loop.r{right:0; border-radius:30% 70% 40% 60%/60% 80% 50% 40%; transform:rotate(24deg)}
+.bow .knot{position:absolute; left:50%; top:34%; width:24%; aspect-ratio:1; transform:translate(-50%,-50%);
+  border-radius:50%; background:radial-gradient(circle at 35% 30%,#fff,#ffb9d2 55%,var(--pink-deep));
+  border:3px solid #fff; box-shadow:0 5px 12px rgba(231,84,140,.35)}
+.bow .tail{position:absolute; top:52%; width:17%; height:58%; z-index:-1;
+  background:linear-gradient(180deg,var(--purple),var(--pink));
+  clip-path:polygon(0 0,100% 0,100% 100%,50% 82%,0 100%); transition:transform .6s ease,opacity .5s ease}
+.bow .tail.l{left:16%; transform:rotate(16deg)}
+.bow .tail.r{right:16%; transform:rotate(-16deg)}
+/* inside: light + characters */
+.inside{position:absolute; left:50%; bottom:50%; width:96%; transform:translateX(-50%);
+  display:flex; justify-content:center; align-items:flex-end; gap:2%; z-index:2; pointer-events:none}
+.inside .glow{position:absolute; left:50%; bottom:-30px; width:120%; aspect-ratio:1; transform:translateX(-50%) scale(.4);
+  border-radius:50%; opacity:0;
+  background:radial-gradient(circle,#fff 0,#ffe9a8 32%,rgba(255,183,213,.75) 55%,transparent 72%);
+  transition:all .7s ease}
+.inside figure{margin:0; width:31%; opacity:0; transform:translateY(46%) scale(.6) rotate(0);
+  transition:all .75s cubic-bezier(.2,1.5,.4,1)}
+.inside figure img{width:100%; aspect-ratio:1; object-fit:cover; border-radius:50%;
+  border:4px solid #fff; box-shadow:0 10px 22px rgba(183,156,237,.45)}
+.inside figcaption{text-align:center; font-weight:800; font-size:15px; margin-top:2px; color:var(--pink-deep);
+  text-shadow:0 2px 0 #fff}
+.burst{position:absolute; left:50%; bottom:56%; z-index:5; pointer-events:none}
+.burst i{position:absolute; font-style:normal; opacity:0; color:#f6b73c}
+.tap-guide{margin-top:4px; font-weight:800; letter-spacing:.18em; color:var(--pink-deep); font-size:17px;
+  animation:guideBob 1.4s ease-in-out infinite; text-align:center}
+@keyframes guideBob{0%,100%{transform:translateY(0)}50%{transform:translateY(-5px)}}
+.tap-guide small{display:block; letter-spacing:.05em; color:var(--ink-soft); font-weight:600; font-size:13px}
+#skipBtn{position:absolute; top:max(16px,env(safe-area-inset-top)); right:16px; z-index:6;
+  border:2px solid var(--line); background:#fff; color:var(--ink-soft); font-weight:800;
+  padding:10px 20px; border-radius:999px; font-size:14px; letter-spacing:.15em; box-shadow:var(--shadow)}
+#skipBtn:active{transform:scale(.94)}
+/* opening sequence */
+#opening.step1 .gift-inner{animation:none}
+#opening.step1 .bow{transform:translateX(-50%) translateY(-16px) rotate(-9deg) scale(1.12); opacity:0}
+#opening.step1 .bow .tail.l{transform:rotate(52deg) translateY(14px)}
+#opening.step1 .bow .tail.r{transform:rotate(-52deg) translateY(14px)}
+#opening.step1 .ribbon-v{transform:translateX(-50%) translateY(112%); opacity:0}
+#opening.step1 .ribbon-h{transform:translateX(112%); opacity:0}
+#opening.step1 .tap-guide{opacity:0}
+#opening.step2 .box-lid{transform:translateY(-88%) rotate(-13deg); opacity:0}
+#opening.step2 .inside .glow{opacity:1; transform:translateX(-50%) scale(1)}
+#opening.step2 .inside figure{opacity:1; transform:translateY(0) scale(1)}
+#opening.step2 .inside figure:nth-of-type(2){transition-delay:.09s}
+#opening.step2 .inside figure:nth-of-type(3){transition-delay:.18s}
+#opening.step2 .burst i{animation:burstFly .95s ease-out forwards}
+@keyframes burstFly{0%{opacity:0; transform:translate(0,0) scale(.4) rotate(0)}
+  25%{opacity:1}100%{opacity:0; transform:translate(var(--bx),var(--by)) scale(1.25) rotate(160deg)}}
+#opening.step3 .gift-inner{transition:transform .55s ease-in; transform:scale(2.6)}
+#opening.step3 .box-front{transform:scaleY(1.9); opacity:.9}
+
+/* ---------- MAIN ---------- */
+header{position:sticky; top:0; z-index:50; background:rgba(255,253,253,.92); backdrop-filter:blur(10px);
+  border-bottom:2px dashed var(--line)}
+.nav{display:flex; align-items:center; gap:6px; padding:10px 0; overflow-x:auto; scrollbar-width:none}
+.nav::-webkit-scrollbar{display:none}
+.logo{font-weight:900; letter-spacing:.05em; white-space:nowrap; margin-right:auto; font-size:18px}
+.logo .pink{color:var(--pink-deep)} .logo .pur{color:var(--purple)}
+.nav a{text-decoration:none; color:var(--ink); font-weight:800; font-size:14px; letter-spacing:.08em;
+  padding:9px 13px; border-radius:999px; white-space:nowrap}
+.nav a:active,.nav a:hover{background:var(--pink-soft)}
+.replay{border:2px solid var(--pink); background:#fff; color:var(--pink-deep); font-weight:800;
+  border-radius:999px; padding:8px 14px; font-size:13px; white-space:nowrap}
+.replay:active{transform:scale(.94); background:var(--pink-soft)}
+
+section{padding:56px 0 10px}
+.sec-head{text-align:center; margin-bottom:28px}
+.sec-head .en{letter-spacing:.4em; font-size:13px; font-weight:800; color:var(--purple); margin:0}
+.sec-head h2{margin:4px 0 6px; font-size:clamp(27px,6.5vw,38px)}
+.sec-head p{margin:0; color:var(--ink-soft); font-size:15px}
+.lace{height:14px; margin:34px auto 0; width:min(520px,86%);
+  background:radial-gradient(circle at 10px -4px, transparent 11px, #f8c9dd 12px);
+  background-size:22px 14px; opacity:.75}
+
+/* TOP */
+.hero{text-align:center; padding-top:38px}
+.hero .badge{display:inline-block; background:#fff; border:2px dashed var(--pink); color:var(--pink-deep);
+  font-weight:800; font-size:13px; letter-spacing:.2em; padding:6px 18px; border-radius:999px}
+.hero h1{font-size:clamp(38px,10vw,64px); margin:14px 0 4px; line-height:1.2; letter-spacing:.04em}
+.hero h1 .pink{color:var(--pink-deep)} .hero h1 .pur{color:var(--purple)}
+.hero .yomi{color:var(--ink-soft); letter-spacing:.5em; font-size:14px; margin:0}
+.hero .lead{max-width:620px; margin:18px auto 0; font-size:17px}
+.hero-trio{display:flex; justify-content:center; align-items:flex-end; gap:14px; margin:30px auto 6px; max-width:680px}
+.hero-trio figure{margin:0; flex:1; max-width:200px}
+.hero-trio figure:nth-child(2){transform:translateY(-16px)}
+.hero-trio .ph{position:relative; border-radius:50% 50% 46% 46%/58% 58% 42% 42%; overflow:hidden;
+  border:5px solid #fff; box-shadow:var(--shadow); background:var(--purple-soft); aspect-ratio:.92}
+.hero-trio img{width:100%; height:100%; object-fit:cover}
+.hero-trio figcaption{font-weight:900; margin-top:8px; font-size:17px}
+.hero-trio .tag{display:inline-block; font-size:12px; font-weight:800; color:#fff; border-radius:999px; padding:2px 12px; margin-top:2px}
+.hero-btns{display:flex; gap:12px; justify-content:center; flex-wrap:wrap; margin-top:26px}
+.btn{display:inline-block; text-decoration:none; font-weight:900; font-size:16px; padding:14px 30px;
+  border-radius:999px; border:3px solid var(--pink); transition:transform .12s}
+.btn:active{transform:scale(.95)}
+.btn.fill{background:linear-gradient(135deg,var(--pink),var(--purple)); color:#fff; border-color:#fff; box-shadow:var(--shadow)}
+.btn.ghost{background:#fff; color:var(--pink-deep)}
+
+/* CHARACTERS : gift tag cards */
+.cards{display:grid; grid-template-columns:repeat(auto-fit,minmax(240px,1fr)); gap:26px; max-width:920px; margin:0 auto}
+.card{position:relative; text-align:left; background:#fff; border:3px solid var(--line); border-radius:var(--radius);
+  padding:34px 20px 22px; box-shadow:var(--shadow); transition:transform .15s; color:var(--ink); width:100%}
+.card:active{transform:scale(.97) rotate(-.5deg)}
+.card::before{content:""; position:absolute; top:12px; left:50%; transform:translateX(-50%);
+  width:18px; height:18px; border-radius:50%; background:var(--paper); border:3px solid var(--line)}
+.card::after{content:""; position:absolute; top:-16px; left:50%; width:52px; height:30px;
+  transform:translateX(-50%) rotate(-8deg); border:5px solid var(--c,var(--pink));
+  border-bottom:0; border-radius:52px 52px 0 0; opacity:.85}
+.card .ph{position:relative; border-radius:20px; overflow:hidden; background:var(--purple-soft); aspect-ratio:1}
+.card .ph img{width:100%; height:100%; object-fit:cover}
+.ph .initial,.detail-ph .initial{position:absolute; inset:0; display:flex; align-items:center; justify-content:center;
+  font-size:64px; font-weight:900; color:#fff}
+.ph img,.detail-ph img{position:relative; z-index:1}
+.card h3{margin:16px 0 0; font-size:26px}
+.card h3 small{font-size:13px; color:var(--ink-soft); letter-spacing:.25em; margin-left:8px}
+.card .catch{margin:4px 0 0; color:var(--ink-soft); font-size:15px}
+.card .more{display:inline-block; margin-top:14px; font-weight:900; color:var(--c,var(--pink-deep)); font-size:14px; letter-spacing:.12em}
+.card .ribbon-chip{position:absolute; top:44px; right:-6px; background:var(--c,var(--pink)); color:#fff;
+  font-size:12px; font-weight:900; letter-spacing:.15em; padding:4px 14px 4px 10px; border-radius:999px 0 0 999px; z-index:2}
+
+/* DETAIL */
+#detail{display:none}
+#detail.show{display:block}
+.back-btn{border:3px solid var(--pink); background:#fff; color:var(--pink-deep); font-weight:900;
+  padding:11px 24px; border-radius:999px; font-size:15px; margin-bottom:22px}
+.back-btn:active{transform:scale(.95); background:var(--pink-soft)}
+.detail-grid{display:grid; grid-template-columns:1fr; gap:28px; max-width:940px; margin:0 auto}
+@media(min-width:760px){.detail-grid{grid-template-columns:400px 1fr}}
+.detail-ph{position:relative; border-radius:var(--radius); overflow:hidden; border:5px solid #fff;
+  box-shadow:var(--shadow); background:var(--purple-soft); aspect-ratio:1}
+.detail-ph img{width:100%; height:100%; object-fit:cover}
+.detail-body h2{font-size:clamp(34px,8vw,48px); margin:0; line-height:1.2}
+.detail-body .yomi{color:var(--ink-soft); letter-spacing:.4em; font-size:14px; margin:2px 0 0}
+.detail-body .catch{font-size:19px; font-weight:800; margin:16px 0 0}
+.quote{background:#fff; border:2px dashed var(--line); border-radius:20px; padding:16px 20px; margin:18px 0; font-size:17px}
+.profile{background:#fff; border:3px solid var(--line); border-radius:var(--radius); padding:8px 22px; box-shadow:var(--shadow)}
+.profile dl{display:grid; grid-template-columns:118px 1fr; margin:0}
+.profile dt{font-weight:900; color:var(--pink-deep); padding:11px 0; border-bottom:1px dashed var(--line); font-size:15px}
+.profile dd{margin:0; padding:11px 0; border-bottom:1px dashed var(--line)}
+.profile dl>dt:last-of-type,.profile dl>dd:last-of-type{border-bottom:0}
+.detail-body h3{margin:26px 0 6px; font-size:20px}
+.detail-body p{margin:0}
+.pager{display:flex; gap:12px; justify-content:space-between; margin:34px auto 0; max-width:940px}
+.pager button{flex:1; border:3px solid var(--line); background:#fff; border-radius:999px; padding:13px 10px;
+  font-weight:900; color:var(--ink); font-size:15px}
+.pager button:active{transform:scale(.96); background:var(--pink-soft)}
+
+/* GALLERY */
+.gallery{display:grid; grid-template-columns:repeat(auto-fill,minmax(150px,1fr)); gap:16px; max-width:920px; margin:0 auto}
+.gallery figure{margin:0; background:#fff; padding:10px 10px 8px; border-radius:18px; border:2px solid var(--line);
+  box-shadow:var(--shadow)}
+.gallery figure:nth-child(odd){transform:rotate(-1.4deg)}
+.gallery figure:nth-child(even){transform:rotate(1.4deg)}
+.gallery .ph{border-radius:12px; overflow:hidden; background:var(--purple-soft); aspect-ratio:1}
+.gallery img{width:100%; height:100%; object-fit:cover}
+.gallery figcaption{text-align:center; font-size:13px; font-weight:800; color:var(--ink-soft); padding-top:6px}
+
+/* ABOUT / LINKS */
+.panel{max-width:720px; margin:0 auto; background:#fff; border:3px solid var(--line);
+  border-radius:var(--radius); padding:30px 28px; box-shadow:var(--shadow); text-align:center}
+.panel .pearl{color:var(--purple); letter-spacing:.6em; margin:0}
+.panel h3{margin:8px 0 4px; font-size:26px}
+.panel p{margin:10px 0 0; text-align:left}
+.panel p.center{text-align:center}
+.link-list{display:flex; flex-direction:column; gap:12px; margin-top:18px}
+.link-list .soon{border:2px dashed var(--line); border-radius:999px; padding:14px; font-weight:800; color:var(--ink-soft); background:var(--paper)}
+footer{text-align:center; padding:52px 18px 44px; color:var(--ink-soft); font-size:14px}
+footer .stars{color:var(--pink); letter-spacing:.5em}
+@media (prefers-reduced-motion: reduce){
+  .gift-inner,.tap-guide,#opening .stars i{animation:none}
+}
+</style>
+</head>
+<body class="locked">
+
+<!-- ===== OPENING ===== -->
+<div id="opening" role="dialog" aria-label="プレゼントボックスの開封画面">
+  <div class="stars" aria-hidden="true"></div>
+  <button id="skipBtn" type="button">SKIP</button>
+  <p class="open-lead">A GIFT FOR YOU</p>
+  <h1 class="open-title"><span class="pink">RIBBON</span> BOX</h1>
+  <p class="open-sub">ぱんだからの、ちいさな贈りもの ☆</p>
+
+  <div class="gift-stage">
+    <div class="gift-shadow"></div>
+    <button class="gift" id="giftBtn" type="button" aria-label="プレゼントボックスを開ける">
+      <span class="gift-inner">
+        <span class="inside" aria-hidden="true">
+          <span class="glow"></span>
+          <figure><img src="images/shiro.jpg" alt=""><figcaption>シロ</figcaption></figure>
+          <figure><img src="images/mero.jpg" alt=""><figcaption>メロ</figcaption></figure>
+          <figure><img src="images/neru.jpg" alt=""><figcaption>ネル</figcaption></figure>
+        </span>
+        <span class="box-body"><span class="ribbon-v"></span><span class="ribbon-h"></span></span>
+        <span class="box-front"></span>
+        <span class="box-lid"><span class="ribbon-v"></span></span>
+        <span class="bow">
+          <span class="tail l"></span><span class="tail r"></span>
+          <span class="loop l"></span><span class="loop r"></span><span class="knot"></span>
+        </span>
+        <span class="burst" aria-hidden="true"></span>
+      </span>
+    </button>
+  </div>
+  <p class="tap-guide">Tap to open ☆<small>箱をタップ、またはリボンを引っぱってね</small></p>
+</div>
+
+<!-- ===== MAIN ===== -->
+<header>
+  <div class="wrap nav">
+    <span class="logo"><span class="pink">RIBBON</span> <span class="pur">BOX</span> ☆</span>
+    <a href="#top">TOP</a>
+    <a href="#characters">CHARACTERS</a>
+    <a href="#gallery">GALLERY</a>
+    <a href="#about">ABOUT</a>
+    <a href="#links">LINKS</a>
+    <button class="replay" id="replayBtn" type="button">開封をもう一度</button>
+  </div>
+</header>
+
+<main id="main">
+  <!-- TOP -->
+  <section class="hero wrap" id="top">
+    <span class="badge">PANDA'S ORIGINAL CHARACTERS</span>
+    <h1><span class="pink">RIBBON</span> <span class="pur">BOX</span></h1>
+    <p class="yomi">り ぼ ん ぼ っ く す</p>
+    <p class="lead">リボンをほどくと、中から3人が出てきます。<br>
+      ネルが眠らせて、メロが死にたくなって、シロが迎えに来る。<br>
+      これは「死ぬ前に会う3人」の、かわいくて少しこわい贈りもの箱です。</p>
+    <div class="hero-trio" id="heroTrio"></div>
+    <div class="hero-btns">
+      <a class="btn fill" href="#characters">キャラクターを見る ☆</a>
+      <button class="btn ghost" id="replayBtn2" type="button">プレゼントをもう一度開ける</button>
+    </div>
+    <div class="lace"></div>
+  </section>
+
+  <!-- CHARACTERS -->
+  <section class="wrap" id="characters">
+    <div class="sec-head">
+      <p class="en">CHARACTERS</p>
+      <h2>箱の中の3人</h2>
+      <p>ギフトタグをタップすると、その子の詳しい紹介が開きます ✧</p>
+    </div>
+    <div class="cards" id="cards"></div>
+    <div class="lace"></div>
+  </section>
+
+  <!-- DETAIL -->
+  <section class="wrap" id="detail" aria-live="polite">
+    <button class="back-btn" id="backBtn" type="button">← キャラクター一覧へ戻る</button>
+    <div id="detailBody"></div>
+    <div class="pager">
+      <button id="prevBtn" type="button"></button>
+      <button id="nextBtn" type="button"></button>
+    </div>
+    <div class="lace"></div>
+  </section>
+
+  <!-- GALLERY -->
+  <section class="wrap" id="gallery">
+    <div class="sec-head">
+      <p class="en">GALLERY</p>
+      <h2>ちいさな写真箱</h2>
+      <p>3人の姿と、箱の中に一緒に入っていたものたち ☆</p>
+    </div>
+    <div class="gallery" id="galleryGrid"></div>
+    <div class="lace"></div>
+  </section>
+
+  <!-- ABOUT -->
+  <section class="wrap" id="about">
+    <div class="sec-head">
+      <p class="en">ABOUT</p>
+      <h2>この箱について</h2>
+    </div>
+    <div class="panel">
+      <p class="pearl">✧ ☆ ✧</p>
+      <h3>作者：ぱんだ</h3>
+      <p>「RIBBON BOX ☆ りぼんぼっくす」は、ぱんだのオリジナルキャラクター紹介サイトです。
+        かわいい見た目の下に、死や眠りや「見捨てられる恐怖」がそっと隠れている、
+        そんな子たちを集めたプレゼントボックスのような場所を目指しています。</p>
+      <p>シロ・メロ・ネルは「死ぬ前に会う3人」。
+        ネルが眠らせて、メロが死にたくなって、シロが迎えに来る。
+        3人の関係ごと、リボンをかけてお届けします。</p>
+    </div>
+    <div class="lace"></div>
+  </section>
+
+  <!-- LINKS -->
+  <section class="wrap" id="links">
+    <div class="sec-head">
+      <p class="en">LINKS</p>
+      <h2>お手紙の宛先</h2>
+    </div>
+    <div class="panel">
+      <p class="pearl">✧ ☆ ✧</p>
+      <p class="center">リンクは、まだリボンの中です。</p>
+      <div class="link-list">
+        <span class="soon">SNSリンク ☆ 準備中</span>
+        <span class="soon">ほかの作品 ☆ 準備中</span>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <p class="stars">☆ ✧ ☆ ✧ ☆</p>
+  <p>RIBBON BOX ☆ りぼんぼっくす<br>© ぱんだ</p>
+</footer>
+
+<script>
+/* =========================================================
+   キャラクターデータ（表示とは分けて管理）
+   新しい子を増やすときは、ここに1人分を足すだけ。
+   image を空 "" にすると、名前と色の仮表示になります。
+   ========================================================= */
+const CHARACTERS = [
+  {
+    id:"shiro", name:"シロ", yomi:"SHIRO", color:"#a8b8d8", chip:"迎えに来る子",
+    image:"images/shiro.jpg",
+    catch:"誰にも葬られなかったから、誰かを葬る役目をもらった少女。",
+    personality:"悪意ゼロで、とにかく丁寧。他人のお別れは丁寧にやりすぎるほどやるのに、自分のことだけはずっと置き去り。",
+    likes:"静かな葬儀場・白い百合・冷めたミルク・誰にも踏まれていない雪",
+    dislikes:"鏡・自分の名前が呼ばれること・終わらないお別れ",
+    profile:[["種族","未葬人（まだ葬られていない者）"],["年齢","外見16歳／死んでから89年"],["身長","148cm"]],
+    setting:"胸のカメオの肖像は、次に死ぬ人の顔にゆっくり変わっていく。顔が完成したら、シロが迎えに来る。「怖くないように、白くてきれいな格好で迎えに行く」が信条。でも自分のカメオだけは永遠に空白で、自分は誰にも迎えに来てもらえない側。自分の葬式が始まるのを、もう89年待っている。",
+    nameMeaning:"シロ＝葬送の色である白＋「知ろ」。死ぬ人を誰より先に知っている者。",
+    quote:"「大丈夫。痛くないようにするから。……わたしの時は、誰も来なかっただけ」"
+  },
+  {
+    id:"mero", name:"メロ", yomi:"MERO", color:"#ff8fb8", chip:"死ぬほどかわいい子",
+    image:"images/mero.jpg",
+    catch:"「かわいい」って言われない日は、鏡の中で1歳ずつ腐っていく。",
+    personality:"明るいギャル。でも芯は「見捨てられる恐怖」だけで動いていて、誰にも見られていない時間に耐えられない。",
+    likes:"頭のケーキ・激甘スイーツ・ピンク・褒め言葉・鏡",
+    dislikes:"苦いもの・無視・すっぴんを見られること・誕生日",
+    profile:[["種族","人間"],["年齢","18歳"],["身長","158cm"]],
+    setting:"頭のケーキは飾りじゃなく、自分の命のロウソク代わり。褒められると甘いものが食べたくなり、食べると若くいられる、呪いのような体質。シロのカメオに一番映りたくないのに、一番映りたがっている。",
+    nameMeaning:"メロ＝甘いメロン／メロディー＋「メロメロ」。甘さと人の心を溶かす響き。",
+    quote:"「ねえ、今日のあたし、ちゃんと死ぬほどかわいい？」"
+  },
+  {
+    id:"neru", name:"ネル", yomi:"NERU", color:"#7fc4e8", chip:"眠らせる子",
+    image:"images/neru.jpg",
+    catch:"眠れない人の枕元に座って、最後の夢だけは優しくしてあげる。",
+    personality:"のんびり屋で計算高い。「お世話する姿が一番安心されるから」とメイド服を選ぶくらいには、人の心の扱いが上手い。",
+    likes:"昼寝・温かい布団・うさぎ・静かな病室・泡みたいに消える夢",
+    dislikes:"目覚まし時計・朝・コーヒー・起こされること",
+    profile:[["種族","使者（眠りの天使）"],["年齢","不明（本人は「起きた回数で数えてる」）"],["身長","155cm"]],
+    setting:"うさ耳フードは耳ではなく、眠れない人の声を拾うアンテナ。膝枕で眠らせた人の夢を食べて生きていて、代わりにその人の「明日」をもらっていく。満腹になると数日寝続ける。担当は「死と眠りの境目」。",
+    nameMeaning:"ネル＝「寝る」＋兎。眠りの子と一発で分かる名前。",
+    quote:"「もうちょっとだけ、起きてていいよ。夢の準備、まだ終わってないから」"
+  }
+];
+
+const GALLERY = [
+  {src:"images/shiro.jpg",     cap:"シロ"},
+  {src:"images/mero.jpg",      cap:"メロ"},
+  {src:"images/neru.jpg",      cap:"ネル"},
+  {src:"images/shiro-alt.jpg", cap:"シロ（もうひとつの顔）"},
+  {src:"images/cute-cake.jpg", cap:"メロのケーキみたいなもの"},
+  {src:"images/cute-lace.jpg",  cap:"レースの贈りもの"},
+  {src:"images/cute-angel.jpg", cap:"眠りの天使の羽根"}
+];
+
+/* ---------- helpers ---------- */
+const $ = s => document.querySelector(s);
+function phHTML(c, cls){
+  const initial = c.name.charAt(0);
+  const img = c.image
+    ? `<img src="${c.image}" alt="${c.name}" loading="lazy" onerror="this.remove()">`
+    : "";
+  return `<div class="${cls}" style="background:linear-gradient(160deg,${c.color},#ece4ff)">
+            <span class="initial">${initial}</span>${img}</div>`;
+}
+
+/* ---------- TOP trio ---------- */
+$("#heroTrio").innerHTML = CHARACTERS.map(c => `
+  <figure>
+    ${phHTML(c,"ph")}
+    <figcaption>${c.name}</figcaption>
+    <span class="tag" style="background:${c.color}">${c.chip}</span>
+  </figure>`).join("");
+
+/* ---------- cards ---------- */
+$("#cards").innerHTML = CHARACTERS.map(c => `
+  <button class="card" type="button" data-id="${c.id}" style="--c:${c.color}"
+          aria-label="${c.name}の紹介を開く">
+    <span class="ribbon-chip">${c.chip}</span>
+    ${phHTML(c,"ph")}
+    <h3>${c.name}<small>${c.yomi}</small></h3>
+    <p class="catch">${c.catch}</p>
+    <span class="more">OPEN ☆ 詳しく見る</span>
+  </button>`).join("");
+
+/* ---------- gallery ---------- */
+$("#galleryGrid").innerHTML = GALLERY.map(g => `
+  <figure>
+    <div class="ph"><img src="${g.src}" alt="${g.cap}" loading="lazy" onerror="this.closest('figure').remove()"></div>
+    <figcaption>${g.cap}</figcaption>
+  </figure>`).join("");
+
+/* ---------- detail ---------- */
+let currentIndex = 0;
+function openDetail(id, push=true){
+  const i = CHARACTERS.findIndex(c => c.id === id);
+  if(i < 0) return;
+  currentIndex = i;
+  const c = CHARACTERS[i];
+  $("#detailBody").innerHTML = `
+    <div class="detail-grid">
+      ${phHTML(c,"detail-ph")}
+      <div class="detail-body">
+        <h2 style="color:${c.color}">${c.name}</h2>
+        <p class="yomi">${c.yomi} ☆ ${c.chip}</p>
+        <p class="catch">${c.catch}</p>
+        <div class="quote">${c.quote}</div>
+        <div class="profile"><dl>
+          ${c.profile.map(([k,v]) => `<dt>${k}</dt><dd>${v}</dd>`).join("")}
+          <dt>性格</dt><dd>${c.personality}</dd>
+          <dt>好きなもの</dt><dd>${c.likes}</dd>
+          <dt>苦手なもの</dt><dd>${c.dislikes}</dd>
+        </dl></div>
+        <h3>設定 ☆</h3><p>${c.setting}</p>
+        <h3>名前の意味 ✧</h3><p>${c.nameMeaning}</p>
+      </div>
+    </div>`;
+  const prev = CHARACTERS[(i - 1 + CHARACTERS.length) % CHARACTERS.length];
+  const next = CHARACTERS[(i + 1) % CHARACTERS.length];
+  $("#prevBtn").textContent = `← ${prev.name}`;
+  $("#nextBtn").textContent = `${next.name} →`;
+  $("#prevBtn").onclick = () => openDetail(prev.id);
+  $("#nextBtn").onclick = () => openDetail(next.id);
+  $("#detail").classList.add("show");
+  if(push) history.pushState(null,"","#/character/"+c.id);
+  $("#detail").scrollIntoView({behavior:"smooth", block:"start"});
+}
+function closeDetail(push=true){
+  $("#detail").classList.remove("show");
+  if(push) history.pushState(null,"","#characters");
+  $("#characters").scrollIntoView({behavior:"smooth"});
+}
+document.querySelectorAll(".card").forEach(card =>
+  card.addEventListener("click", () => openDetail(card.dataset.id)));
+$("#backBtn").addEventListener("click", () => closeDetail());
+window.addEventListener("popstate", () => {
+  const m = location.hash.match(/^#\/character\/(\w+)/);
+  if(m) openDetail(m[1], false);
+  else $("#detail").classList.remove("show");
+});
+
+/* ---------- opening sequence ---------- */
+const opening = $("#opening"), giftBtn = $("#giftBtn");
+/* background stars */
+opening.querySelector(".stars").innerHTML = Array.from({length:26},(_,i)=>{
+  const x=(i*37)%100, y=(i*53)%100, s=12+(i%4)*6, d=(i%7)*.35;
+  return `<i style="left:${x}%;top:${y}%;font-size:${s}px;animation-delay:${d}s">${i%3?"☆":"✧"}</i>`;
+}).join("");
+/* burst stars */
+opening.querySelector(".burst").innerHTML = Array.from({length:22},(_,i)=>{
+  const a=(i/22)*Math.PI*2, r=110+(i%5)*34;
+  const bx=Math.cos(a)*r, by=Math.sin(a)*r*.75-40, s=14+(i%4)*8;
+  return `<i style="--bx:${bx}px;--by:${by}px;font-size:${s}px;animation-delay:${(i%6)*.05}s">${i%3?"☆":"✧"}</i>`;
+}).join("");
+
+let opened = false, timers = [];
+function later(fn, ms){ timers.push(setTimeout(fn, ms)); }
+function finishOpening(){
+  timers.forEach(clearTimeout); timers = [];
+  opening.classList.add("gone");
+  document.body.classList.remove("locked");
+  later(()=>{ opening.style.display="none"; }, 500);
+}
+function startOpening(){
+  if(opened) return;
+  opened = true;
+  giftBtn.classList.remove("pressed");
+  opening.classList.add("step1");            /* ribbon unties */
+  later(()=>opening.classList.add("step2"), 560);   /* lid pops, light + girls */
+  later(()=>opening.classList.add("step3"), 1750);  /* box opens wide */
+  later(finishOpening, 2320);
+}
+function resetOpening(){
+  timers.forEach(clearTimeout); timers = [];
+  opened = false;
+  opening.style.display = "flex";
+  opening.classList.remove("gone","step1","step2","step3");
+  document.body.classList.add("locked");
+  window.scrollTo({top:0});
+}
+/* tap, or pull the ribbon: press = instant squash, release / drag = open */
+let pressY = null;
+giftBtn.addEventListener("pointerdown", e => {
+  pressY = e.clientY;
+  giftBtn.classList.add("pressed");
+});
+giftBtn.addEventListener("pointermove", e => {
+  if(pressY !== null && Math.abs(e.clientY - pressY) > 42) startOpening();
+});
+giftBtn.addEventListener("pointerup", () => { pressY = null; startOpening(); });
+giftBtn.addEventListener("pointercancel", () => { pressY = null; giftBtn.classList.remove("pressed"); });
+$("#skipBtn").addEventListener("click", () => { opened = true; finishOpening(); });
+$("#replayBtn").addEventListener("click", resetOpening);
+$("#replayBtn2").addEventListener("click", resetOpening);
+
+/* deep link: #/character/shiro opens straight to detail (box skipped) */
+const deep = location.hash.match(/^#\/character\/(\w+)/);
+if(deep && CHARACTERS.some(c => c.id === deep[1])){
+  opened = true;
+  opening.style.display = "none";
+  document.body.classList.remove("locked");
+  openDetail(deep[1], false);
+}
+</script>
+</body>
+</html>
